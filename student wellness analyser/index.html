@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Student Wellness Assistant</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="main">
+
+<div class="card">
+
+<h1>🧠 Student Wellness & Productivity Assistant</h1>
+<p class="subtitle">Check your burnout and productivity level</p>
+
+<form method="POST">
+
+{% for q in questions %}
+
+<div class="question">
+
+<p>{{ q }}</p>
+
+<div class="options">
+
+<label class="option">
+<input type="radio" name="q{{ loop.index0 }}" value="1" required>
+<span>Low</span>
+</label>
+
+<label class="option">
+<input type="radio" name="q{{ loop.index0 }}" value="2">
+<span>Medium</span>
+</label>
+
+<label class="option">
+<input type="radio" name="q{{ loop.index0 }}" value="3">
+<span>High</span>
+</label>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+<button class="btn">Analyze Wellness</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+<h2>📊 Your Result</h2>
+
+<p><strong>Total Score:</strong> {{ result.score }}</p>
+
+<p><strong>Burnout Level:</strong> {{ result.burnout }}</p>
+
+<p><strong>Productivity Score:</strong> {{ result.productivity }} / 20</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+</html>
